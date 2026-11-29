@@ -1,17 +1,18 @@
 import type { CartItem } from "../types/cart";
+import type { Product } from "../types/product";
 
 export const addToCart = (
   cart: CartItem[],
-  productId: number,
+  product: Product,
 ): CartItem[] => {
-  const existingItem = cart.find((item) => item.productId === productId);
+  const existingItem = cart.find((item) => item.product.id === product.id);
 
   if (!existingItem) {
-    return [...cart, { productId, quantity: 1 }];
+    return [...cart, { product, quantity: 1 }];
   }
 
   return cart.map((item) =>
-    item.productId === productId
+    item.product.id === product.id
       ? { ...item, quantity: item.quantity + 1 }
       : item,
   );
@@ -20,4 +21,10 @@ export const addToCart = (
 export const removeFromCart = (
   cart: CartItem[],
   productId: number,
-): CartItem[] => cart.filter((item) => item.productId !== productId);
+): CartItem[] => cart.filter((item) => item.product.id !== productId);
+
+export const calculateCartTotal = (cart: CartItem[]): number =>
+  cart.reduce(
+    (total, item) => total + item.product.price * item.quantity,
+    0,
+  );
