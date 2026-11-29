@@ -1,4 +1,5 @@
 import { getProducts } from "../api/productsApi";
+import { createProductCard } from "./productCard";
 
 export const createProductCatalog = (): HTMLElement => {
   const catalog = document.createElement("section");
@@ -30,33 +31,8 @@ const loadProducts = async (container: HTMLElement): Promise<void> => {
     }
 
     const productList = document.createElement("ul");
-
     products.forEach((product) => {
-      const productItem = document.createElement("li");
-      const productArticle = document.createElement("article");
-
-      const productImage = document.createElement("img");
-      productImage.src = product.thumbnail;
-      productImage.alt = product.title;
-      productImage.loading = "lazy";
-
-      const productTitle = document.createElement("h2");
-      productTitle.textContent = product.title;
-
-      const productCategory = document.createElement("p");
-      productCategory.textContent = product.category;
-
-      const productPrice = document.createElement("p");
-      productPrice.textContent = `$${product.price}`;
-
-      productArticle.append(
-        productImage,
-        productTitle,
-        productCategory,
-        productPrice,
-      );
-      productItem.append(productArticle);
-      productList.append(productItem);
+      productList.append(createProductCard(product));
     });
 
     container.replaceChildren(productList);
