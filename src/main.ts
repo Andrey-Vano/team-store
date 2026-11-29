@@ -1,55 +1,65 @@
+import { createProductCatalog } from "./components/productCatalog.ts";
+import { createAboutPage } from "./pages/about.ts";
+import { createCartPage } from "./pages/cart.ts";
 import "./style.css";
+import { createElement } from "./utils/createElement.ts";
+
+const PAGES = [
+  { hash: "#about", title: "About", create: createAboutPage },
+  { hash: "#catalog", title: "Catalog", create: createProductCatalog },
+  { hash: "#cart", title: "Cart", create: createCartPage },
+];
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) {
   throw new Error("#app not found");
 }
 
-app.innerHTML = `
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="#about">Team Store</a>
+const createLink = (
+  className: string,
+  text: string,
+  href: string,
+): HTMLAnchorElement => {
+  const link = createElement("a", className, text);
+  link.href = href;
 
-      <nav class="main-nav" aria-label="Основная навигация">
-        <a class="nav-link is-active" href="#about" aria-current="page">О нас</a>
-        <a class="nav-link" href="#team">Команда</a>
-      </nav>
-    </header>
+  return link;
+};
 
-    <main>
-      <section class="about-section" id="about" aria-labelledby="about-title">
-        <p class="eyebrow">Командный учебный проект</p>
-        <h1 id="about-title">О магазине</h1>
-        <p class="about-description">
-          Мы делаем онлайн-магазин для учебного задания. В каталоге будут товары
-          из DummyJSON API. Их можно будет добавлять в корзину и смотреть общую
-          стоимость.
-        </p>
-      </section>
+const navLinks = PAGES.map(({ hash, title }) =>
+  createLink("nav-link", title, hash),
+);
 
-      <section class="team-section" id="team" aria-labelledby="team-title">
-        <div class="section-heading">
-          <div>
-            <h2 id="team-title">Участники</h2>
-          </div>
-        </div>
+const header = createElement("header", "site-header");
+const nav = createElement("nav", "main-nav");
+const main = createElement("main");
+const footer = createElement("footer", "site-footer");
+const shell = createElement("div", "site-shell");
 
-        <div class="team-grid">
-          <article class="team-card">
-            <h3>Имя или GitHub-логин участника 1</h3>
-            <p class="team-contribution">Вклад в проект: добавить описание.</p>
-          </article>
+nav.setAttribute("aria-label", "Main navigation");
+nav.append(...navLinks);
+header.append(createLink("brand", "Team Store", "#about"), nav);
+footer.append(createElement("p", "", "Team Store · Study project"));
+shell.append(header, main, footer);
+app.replaceChildren(shell);
 
-          <article class="team-card">
-            <h3>Имя или GitHub-логин участника 2</h3>
-            <p class="team-contribution">Вклад в проект: добавить описание.</p>
-          </article>
-        </div>
-      </section>
-    </main>
+const renderPage = (): void => {
+  const page =
+    PAGES.find(({ hash }) => hash === window.location.hash) ?? PAGES[0];
 
-    <footer class="site-footer">
-      <p>Team Store · Учебный проект</p>
-    </footer>
-  </div>
-`;
+  main.replaceChildren(page.create());
+
+  navLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === page.hash;
+    link.classList.toggle("is-active", isActive);
+
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+};
+
+window.addEventListener("hashchange", renderPage);
+renderPage();
