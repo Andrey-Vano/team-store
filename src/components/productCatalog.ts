@@ -34,13 +34,27 @@ const loadProducts = async (container: HTMLElement): Promise<void> => {
     products.forEach((product) => {
       const productItem = document.createElement("li");
       const productArticle = document.createElement("article");
-      const productTitle = document.createElement("h4");
+
+      const productImage = document.createElement("img");
+      productImage.src = product.thumbnail;
+      productImage.alt = product.title;
+      productImage.loading = "lazy";
+
+      const productTitle = document.createElement("h2");
       productTitle.textContent = product.title;
+
+      const productCategory = document.createElement("p");
+      productCategory.textContent = product.category;
 
       const productPrice = document.createElement("p");
       productPrice.textContent = `$${product.price}`;
 
-      productArticle.append(productTitle, productPrice);
+      productArticle.append(
+        productImage,
+        productTitle,
+        productCategory,
+        productPrice,
+      );
       productItem.append(productArticle);
       productList.append(productItem);
     });
