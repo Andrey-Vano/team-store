@@ -1,52 +1,56 @@
-import { createProductCatalog } from "./components/productCatalog";
-import { createAboutPage } from "./pages/about";
+import { createProductCatalog } from "./components/productCatalog.ts";
+import { createAboutPage } from "./pages/about.ts";
+import { createCartPage } from "./pages/cart.ts";
 import "./style.css";
-import { createElement } from "./utils/createElement";
+import { createElement } from "./utils/createElement.ts";
+
+const PAGES = [
+  { hash: "#about", title: "About", create: createAboutPage },
+  { hash: "#catalog", title: "Catalog", create: createProductCatalog },
+  { hash: "#cart", title: "Cart", create: createCartPage },
+];
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) {
   throw new Error("#app not found");
 }
 
-const createNavLink = (href: string, text: string): HTMLAnchorElement =>
-  createElement("a", { className: "nav-link", text, attributes: { href } });
+const createLink = (
+  className: string,
+  text: string,
+  href: string,
+): HTMLAnchorElement => {
+  const link = createElement("a", className, text);
+  link.href = href;
 
-const navLinks = [
-  createNavLink("#about", "About"),
-  createNavLink("#catalog", "Catalog"),
-];
+  return link;
+};
 
-const header = createElement("header", { className: "site-header" }, [
-  createElement("a", {
-    className: "brand",
-    text: "Team Store",
-    attributes: { href: "#about" },
-  }),
-  createElement(
-    "nav",
-    { className: "main-nav", attributes: { "aria-label": "Main navigation" } },
-    navLinks,
-  ),
-]);
-
-const main = createElement("main");
-
-const footer = createElement("footer", { className: "site-footer" }, [
-  createElement("p", { text: "Team Store · Study project" }),
-]);
-
-app.replaceChildren(
-  createElement("div", { className: "site-shell" }, [header, main, footer]),
+const navLinks = PAGES.map(({ hash, title }) =>
+  createLink("nav-link", title, hash),
 );
 
-const renderPage = (): void => {
-  const isCatalog = window.location.hash === "#catalog";
-  const activeHref = isCatalog ? "#catalog" : "#about";
+const header = createElement("header", "site-header");
+const nav = createElement("nav", "main-nav");
+const main = createElement("main");
+const footer = createElement("footer", "site-footer");
+const shell = createElement("div", "site-shell");
 
-  main.replaceChildren(isCatalog ? createProductCatalog() : createAboutPage());
+nav.setAttribute("aria-label", "Main navigation");
+nav.append(...navLinks);
+header.append(createLink("brand", "Team Store", "#about"), nav);
+footer.append(createElement("p", "", "Team Store · Study project"));
+shell.append(header, main, footer);
+app.replaceChildren(shell);
+
+const renderPage = (): void => {
+  const page =
+    PAGES.find(({ hash }) => hash === window.location.hash) ?? PAGES[0];
+
+  main.replaceChildren(page.create());
 
   navLinks.forEach((link) => {
-    const isActive = link.getAttribute("href") === activeHref;
+    const isActive = link.getAttribute("href") === page.hash;
     link.classList.toggle("is-active", isActive);
 
     if (isActive) {

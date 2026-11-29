@@ -1,54 +1,52 @@
-import { createElement } from "../utils/createElement";
+import { createElement } from "../utils/createElement.ts";
 
-const createTeamCard = (name: string): HTMLElement =>
-  createElement("article", { className: "team-card" }, [
-    createElement("h3", { text: name }),
-    createElement("p", {
-      className: "team-contribution",
-      text: "Contribution: to be added.",
-    }),
-  ]);
-
-const createIntroSection = (): HTMLElement =>
-  createElement(
-    "section",
-    {
-      className: "about-section",
-      attributes: { "aria-labelledby": "about-title" },
-    },
-    [
-      createElement("p", { className: "eyebrow", text: "Team study project" }),
-      createElement("h1", {
-        text: "About the store",
-        attributes: { id: "about-title" },
-      }),
-      createElement("p", {
-        className: "about-description",
-        text: "We are building an online store for a study assignment. The catalog shows products from the DummyJSON API. You will be able to add them to the cart and see the total price.",
-      }),
-    ],
+const createTeamCard = (name: string): HTMLElement => {
+  const card = createElement("article", "team-card");
+  card.append(
+    createElement("h3", "", name),
+    createElement("p", "team-contribution", "Contribution: to be added."),
   );
 
-const createTeamSection = (): HTMLElement =>
-  createElement(
-    "section",
-    {
-      className: "team-section",
-      attributes: { "aria-labelledby": "team-title" },
-    },
-    [
-      createElement("div", { className: "section-heading" }, [
-        createElement("h2", {
-          text: "Team",
-          attributes: { id: "team-title" },
-        }),
-      ]),
-      createElement("div", { className: "team-grid" }, [
-        createTeamCard("andreyb622"),
-        createTeamCard("VanoKi"),
-      ]),
-    ],
+  return card;
+};
+
+const createIntroSection = (): HTMLElement => {
+  const section = createElement("section", "about-section");
+  const title = createElement("h1", "", "About the store");
+  title.id = "about-title";
+  section.setAttribute("aria-labelledby", title.id);
+
+  section.append(
+    createElement("p", "eyebrow", "Team study project"),
+    title,
+    createElement(
+      "p",
+      "about-description",
+      "We are building an online store for a study assignment. The catalog shows products from the DummyJSON API. You will be able to add them to the cart and see the total price.",
+    ),
   );
 
-export const createAboutPage = (): HTMLElement =>
-  createElement("div", {}, [createIntroSection(), createTeamSection()]);
+  return section;
+};
+
+const createTeamSection = (): HTMLElement => {
+  const section = createElement("section", "team-section");
+  const heading = createElement("div", "section-heading");
+  const title = createElement("h2", "", "Team");
+  const grid = createElement("div", "team-grid");
+  title.id = "team-title";
+  section.setAttribute("aria-labelledby", title.id);
+
+  heading.append(title);
+  grid.append(createTeamCard("andreyb622"), createTeamCard("VanoKi"));
+  section.append(heading, grid);
+
+  return section;
+};
+
+export const createAboutPage = (): HTMLElement => {
+  const page = createElement("div");
+  page.append(createIntroSection(), createTeamSection());
+
+  return page;
+};
