@@ -225,6 +225,8 @@ section[aria-label="Список товаров"] article {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fff;
+  display: flex;
+  flex-direction: column;
 }
 
 section[aria-label="Список товаров"] img {
@@ -240,16 +242,34 @@ section[aria-label="Список товаров"] h2 {
   font-size: 16px;
 }
 
-section[aria-label="Список товаров"] p {
-  margin: 0 0 8px;
+section[aria-label="Список товаров"] .product-card__category {
+  margin-bottom: auto;
   color: var(--muted);
 }
 
-section[aria-label="Список товаров"] p:last-child {
-  margin-top: 12px;
+section[aria-label="Список товаров"] .product-card__price {
+  margin: 12px 0;
   color: var(--text);
   font-size: 18px;
   font-weight: 700;
+}
+
+.nav-link__count {
+  margin-left: 4px;
+}
+
+.product-card__button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.product-card__button:hover {
+  border-color: var(--accent);
 }
 
 .cart {
