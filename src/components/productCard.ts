@@ -2,6 +2,7 @@ import { loadCart, saveCart } from "../storage/cartStorage.ts";
 import type { Product } from "../types/product.types";
 import { addToCart } from "../utils/cart.ts";
 import { createElement } from "../utils/createElement.ts";
+import { formatPrice, getDiscountedPrice } from "../utils/price.ts";
 
 export const createProductCard = (product: Product): HTMLLIElement => {
   const productItem = document.createElement("li");
@@ -20,8 +21,18 @@ export const createProductCard = (product: Product): HTMLLIElement => {
   productCategory.className = "product-card__category";
 
   const productPrice = document.createElement("p");
-  productPrice.textContent = `$${product.price}`;
   productPrice.className = "product-card__price";
+  const discountedPrice = getDiscountedPrice(
+    product.price,
+    product.discountPercentage,
+  );
+  productPrice.textContent = formatPrice(discountedPrice);
+
+  if (product.discountPercentage > 0) {
+    productPrice.append(
+      createElement("s", "product-card__old-price", formatPrice(product.price)),
+    );
+  }
 
   const addButton = createElement("button");
   addButton.textContent = "Add to cart";

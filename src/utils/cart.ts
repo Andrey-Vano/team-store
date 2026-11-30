@@ -1,5 +1,6 @@
 import type { CartItem } from "../types/cart.types";
 import type { Product } from "../types/product.types";
+import { getDiscountedPrice } from "./price.ts";
 
 export const addToCart = (cart: CartItem[], product: Product): CartItem[] => {
   const existingItem = cart.find((item) => item.product.id === product.id);
@@ -21,7 +22,11 @@ export const removeFromCart = (
 ): CartItem[] => cart.filter((item) => item.product.id !== productId);
 
 export const calculateCartTotal = (cart: CartItem[]): number =>
-  cart.reduce((total, item) => total + item.product.price * item.quantity, 0);
+  cart.reduce((total, { product, quantity }) => {
+    const price = getDiscountedPrice(product.price, product.discountPercentage);
+
+    return total + price * quantity;
+  }, 0);
 
 export const getCartCount = (cart: CartItem[]): number =>
   cart.reduce((total, item) => total + item.quantity, 0);
