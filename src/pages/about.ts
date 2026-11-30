@@ -4,7 +4,7 @@ const TEAM = [
   {
     login: "andreyb622",
     contribution:
-      "Repository setup, CI and deploy, hash navigation, cart storage and item count, Add to cart button and cart page.",
+      "Repository setup, CI and deploy, hash navigation, cart storage and item count, Add to cart button, cart page and discounted prices.",
   },
   {
     login: "VanoKi",
