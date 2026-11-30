@@ -39,5 +39,4 @@ worked in a shared repository using branches and pull requests.
 - **Deployed app:** https://andrey-vano.github.io/team-store/
 - **Shared repository:** https://github.com/VanoKi/team-store
 - **Task board:** https://github.com/users/VanoKi/projects/1/views/1
-- **Interview recording (candidate: VanoKi):** _add the public recording link_
-
+- **Interview recording (candidate: VanoKi):** https://youtu.be/KotdnOR-klY
