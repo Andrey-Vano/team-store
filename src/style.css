@@ -216,7 +216,7 @@ section[aria-labelledby="catalog-title"] {
   padding: 48px 0 72px;
 }
 
-section[aria-label="Список товаров"] > ul {
+section[aria-label="Product list"] > ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 20px;
@@ -225,7 +225,7 @@ section[aria-label="Список товаров"] > ul {
   list-style: none;
 }
 
-section[aria-label="Список товаров"] article {
+section[aria-label="Product list"] article {
   height: 100%;
   padding: 16px;
   border: 1px solid var(--line);
@@ -235,7 +235,7 @@ section[aria-label="Список товаров"] article {
   flex-direction: column;
 }
 
-section[aria-label="Список товаров"] img {
+section[aria-label="Product list"] img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -243,17 +243,17 @@ section[aria-label="Список товаров"] img {
   object-fit: contain;
 }
 
-section[aria-label="Список товаров"] h2 {
+section[aria-label="Product list"] h2 {
   margin: 0 0 10px;
   font-size: 16px;
 }
 
-section[aria-label="Список товаров"] .product-card__category {
-  margin-bottom: auto;
+section[aria-label="Product list"] .product-card__category {
+  margin: 0 0 auto;
   color: var(--muted);
 }
 
-section[aria-label="Список товаров"] .product-card__price {
+section[aria-label="Product list"] .product-card__price {
   margin: 12px 0;
   color: var(--text);
   font-size: 18px;
@@ -264,6 +264,7 @@ section[aria-label="Список товаров"] .product-card__price {
   margin-left: 4px;
 }
 
+.catalog__retry,
 .product-card__button {
   padding: 8px 14px;
   border: 1px solid var(--line);
@@ -274,6 +275,7 @@ section[aria-label="Список товаров"] .product-card__price {
   cursor: pointer;
 }
 
+.catalog__retry:hover,
 .product-card__button:hover {
   border-color: var(--accent);
 }

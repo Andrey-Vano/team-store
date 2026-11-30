@@ -1,4 +1,5 @@
 import { getProducts } from "../api/productsApi";
+import { createElement } from "../utils/createElement.ts";
 import { createProductCard } from "./productCard";
 
 export const createProductCatalog = (): HTMLElement => {
@@ -7,10 +8,10 @@ export const createProductCatalog = (): HTMLElement => {
 
   const heading = document.createElement("h1");
   heading.id = "catalog-title";
-  heading.textContent = "Каталог товаров";
+  heading.textContent = "Product catalog";
 
   const productsContainer = document.createElement("section");
-  productsContainer.setAttribute("aria-label", "Список товаров");
+  productsContainer.setAttribute("aria-label", "Product list");
 
   catalog.append(heading, productsContainer);
 
@@ -20,13 +21,13 @@ export const createProductCatalog = (): HTMLElement => {
 };
 
 const loadProducts = async (container: HTMLElement): Promise<void> => {
-  container.textContent = "Загружаем товары…";
+  container.textContent = "Loading products…";
 
   try {
     const products = await getProducts();
 
     if (products.length === 0) {
-      container.textContent = "Товары не найдены.";
+      container.textContent = "No products found.";
       return;
     }
 
@@ -37,6 +38,15 @@ const loadProducts = async (container: HTMLElement): Promise<void> => {
 
     container.replaceChildren(productList);
   } catch {
-    container.textContent = "Не удалось загрузить товары.";
+    const retryButton = createElement("button", "catalog__retry", "Retry");
+    retryButton.type = "button";
+    retryButton.addEventListener("click", () => {
+      void loadProducts(container);
+    });
+
+    container.replaceChildren(
+      createElement("p", "", "Failed to load products."),
+      retryButton,
+    );
   }
 };
