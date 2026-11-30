@@ -1,5 +1,5 @@
-import type { CartItem } from "../types/cart";
-import type { Product } from "../types/product";
+import type { CartItem } from "../types/cart.types";
+import type { Product } from "../types/product.types";
 
 export const addToCart = (cart: CartItem[], product: Product): CartItem[] => {
   const existingItem = cart.find((item) => item.product.id === product.id);

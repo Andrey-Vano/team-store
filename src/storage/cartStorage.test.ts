@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Product } from "../types/product";
+import type { Product } from "../types/product.types.ts";
 import { CART_KEY, loadCart, saveCart } from "./cartStorage.ts";
 
 const product: Product = {

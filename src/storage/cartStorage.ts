@@ -1,4 +1,4 @@
-import type { CartItem } from "../types/cart.ts";
+import type { CartItem } from "../types/cart.types.ts";
 
 export const CART_KEY = "team-store:cart";
 
