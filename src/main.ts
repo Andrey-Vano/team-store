@@ -1,7 +1,9 @@
 import { createProductCatalog } from "./components/productCatalog.ts";
 import { createAboutPage } from "./pages/about.ts";
 import { createCartPage } from "./pages/cart.ts";
+import { loadCart } from "./storage/cartStorage.ts";
 import "./style.css";
+import { getCartCount } from "./utils/cart.ts";
 import { createElement } from "./utils/createElement.ts";
 
 const PAGES = [
@@ -42,6 +44,19 @@ header.append(createLink("brand", "Team Store", "#about"), nav);
 footer.append(createElement("p", "", "Team Store · Study project"));
 shell.append(header, main, footer);
 app.replaceChildren(shell);
+
+const cartCount = createElement("span", "nav-link__count");
+const updateCartCount = (): void => {
+  cartCount.textContent = `(${getCartCount(loadCart())})`;
+};
+
+navLinks
+  .find((link) => link.getAttribute("href") === "#cart")
+  ?.append(cartCount);
+
+// Clicks bubble up to main after the button handler has saved the cart.
+main.addEventListener("click", updateCartCount);
+updateCartCount();
 
 const renderPage = (): void => {
   const page =
