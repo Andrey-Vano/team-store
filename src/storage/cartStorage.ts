@@ -12,6 +12,7 @@ const isCartItem = (value: unknown): value is CartItem => {
     typeof item.product.thumbnail === "string" &&
     typeof item.quantity === "number" &&
     Number.isInteger(item.quantity) &&
+    typeof item.product.discountPercentage === "number" &&
     item.quantity >= 1
   );
 };

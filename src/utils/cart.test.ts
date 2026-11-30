@@ -14,6 +14,7 @@ const productOne: Product = {
   category: "test",
   price: 10,
   thumbnail: "product-1.jpg",
+  discountPercentage: 0,
 };
 
 const productTwo: Product = {
@@ -23,6 +24,7 @@ const productTwo: Product = {
   category: "test",
   price: 5,
   thumbnail: "product-2.jpg",
+  discountPercentage: 0,
 };
 
 const productThree: Product = {
@@ -32,6 +34,7 @@ const productThree: Product = {
   category: "test",
   price: 7,
   thumbnail: "product-3.jpg",
+  discountPercentage: 0,
 };
 
 describe("addToCart", () => {
@@ -104,6 +107,14 @@ describe("calculateCartTotal", () => {
     ];
 
     expect(calculateCartTotal(cart)).toBe(25);
+  });
+
+  it("uses the discounted price", () => {
+    const cart = [
+      { product: { ...productOne, discountPercentage: 10 }, quantity: 2 },
+    ];
+
+    expect(calculateCartTotal(cart)).toBe(18);
   });
 });
 

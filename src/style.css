@@ -264,6 +264,13 @@ section[aria-label="Product list"] .product-card__price {
   margin-left: 4px;
 }
 
+.product-card__old-price {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
 .catalog__retry,
 .product-card__button {
   padding: 8px 14px;

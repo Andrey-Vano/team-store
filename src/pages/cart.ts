@@ -2,14 +2,14 @@ import { loadCart, saveCart } from "../storage/cartStorage.ts";
 import type { CartItem } from "../types/cart.types.ts";
 import { calculateCartTotal, removeFromCart } from "../utils/cart.ts";
 import { createElement } from "../utils/createElement.ts";
-
-const formatPrice = (price: number): string => `$${price.toFixed(2)}`;
+import { formatPrice, getDiscountedPrice } from "../utils/price.ts";
 
 const createCartLine = (
   item: CartItem,
   onRemove: () => void,
 ): HTMLLIElement => {
-  const { title, price } = item.product;
+  const { title, price, discountPercentage } = item.product;
+  const discountedPrice = getDiscountedPrice(price, discountPercentage);
   const line = createElement("li", "cart__item");
 
   const removeButton = createElement("button", "cart__remove", "Remove");
@@ -18,9 +18,13 @@ const createCartLine = (
 
   line.append(
     createElement("h2", "cart__title", title),
-    createElement("p", "cart__price", formatPrice(price)),
+    createElement("p", "cart__price", formatPrice(discountedPrice)),
     createElement("p", "cart__quantity", `Quantity: ${item.quantity}`),
-    createElement("p", "cart__sum", formatPrice(price * item.quantity)),
+    createElement(
+      "p",
+      "cart__sum",
+      formatPrice(discountedPrice * item.quantity),
+    ),
     removeButton,
   );
 

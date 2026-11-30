@@ -9,6 +9,7 @@ const product: Product = {
   category: "cat",
   price: 111,
   thumbnail: "thumbnail",
+  discountPercentage: 0,
 };
 
 const item = { product, quantity: 2 };
