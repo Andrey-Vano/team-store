@@ -124,6 +124,12 @@ h1 {
   line-height: 1.75;
 }
 
+.about-section__link {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--accent);
+}
+
 .team-section {
   padding: 28px 0 72px;
   border-top: 1px solid var(--line);
