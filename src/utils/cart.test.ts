@@ -3,6 +3,7 @@ import type { Product } from "../types/product";
 import {
   addToCart,
   calculateCartTotal,
+  getCartCount,
   removeFromCart,
 } from "./cart";
 
@@ -103,5 +104,20 @@ describe("calculateCartTotal", () => {
     ];
 
     expect(calculateCartTotal(cart)).toBe(25);
+  });
+});
+
+describe("getCartCount", () => {
+  it("returns 0 for an empty cart", () => {
+    expect(getCartCount([])).toBe(0);
+  });
+
+  it("adds up the quantities of all items", () => {
+    const cart = [
+      { product: productOne, quantity: 2 },
+      { product: productTwo, quantity: 1 },
+    ];
+
+    expect(getCartCount(cart)).toBe(3);
   });
 });
