@@ -1,11 +1,25 @@
 import { createElement } from "../utils/createElement.ts";
 
-const createTeamCard = (name: string): HTMLElement => {
+const TEAM = [
+  {
+    login: "andreyb622",
+    contribution:
+      "Repository setup, CI and deploy, hash navigation, cart storage and item count, Add to cart button and cart page.",
+  },
+  {
+    login: "VanoKi",
+    contribution:
+      "About page layout, product catalog and cards, API request, data types and core cart logic with tests.",
+  },
+];
+
+const createTeamCard = (login: string, contribution: string): HTMLElement => {
   const card = createElement("article", "team-card");
-  card.append(
-    createElement("h3", "", name),
-    createElement("p", "team-contribution", "Contribution: to be added."),
-  );
+  const name = createElement("h3");
+  const link = createElement("a", "team-card__link", login);
+  link.href = `https://github.com/${login}`;
+  name.append(link);
+  card.append(name, createElement("p", "team-contribution", contribution));
 
   return card;
 };
@@ -16,6 +30,13 @@ const createIntroSection = (): HTMLElement => {
   title.id = "about-title";
   section.setAttribute("aria-labelledby", title.id);
 
+  const catalogLink = createElement(
+    "a",
+    "about-section__link",
+    "Go to catalog",
+  );
+  catalogLink.href = "#catalog";
+
   section.append(
     createElement("p", "eyebrow", "Team study project"),
     title,
@@ -24,6 +45,7 @@ const createIntroSection = (): HTMLElement => {
       "about-description",
       "We are building an online store for a study assignment. The catalog shows products from the DummyJSON API. You will be able to add them to the cart and see the total price.",
     ),
+    catalogLink,
   );
 
   return section;
@@ -38,7 +60,11 @@ const createTeamSection = (): HTMLElement => {
   section.setAttribute("aria-labelledby", title.id);
 
   heading.append(title);
-  grid.append(createTeamCard("andreyb622"), createTeamCard("VanoKi"));
+  grid.append(
+    ...TEAM.map(({ login, contribution }) =>
+      createTeamCard(login, contribution),
+    ),
+  );
   section.append(heading, grid);
 
   return section;
