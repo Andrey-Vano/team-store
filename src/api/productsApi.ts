@@ -1,4 +1,4 @@
-import type { Product, ProductsResponse } from "../types/product";
+import type { Product, ProductsResponse } from "../types/product.types";
 
 export const getProducts = async (): Promise<Product[]> => {
   const response = await fetch("https://dummyjson.com/products?limit=12");
