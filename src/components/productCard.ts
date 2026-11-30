@@ -38,9 +38,12 @@ export const createProductCard = (product: Product): HTMLLIElement => {
   addButton.textContent = "Add to cart";
   addButton.className = "product-card__button";
   addButton.type = "button";
+  const addStatus = createElement("span", "visually-hidden");
+  addStatus.setAttribute("aria-live", "polite");
   addButton.addEventListener("click", () => {
     saveCart(addToCart(loadCart(), product));
     addButton.textContent = "Add one more";
+    addStatus.textContent = `${product.title} added to cart`;
   });
 
   productArticle.append(
@@ -49,6 +52,7 @@ export const createProductCard = (product: Product): HTMLLIElement => {
     productCategory,
     productPrice,
     addButton,
+    addStatus,
   );
 
   productItem.append(productArticle);
