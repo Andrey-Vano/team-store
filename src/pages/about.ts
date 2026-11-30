@@ -43,7 +43,7 @@ const createIntroSection = (): HTMLElement => {
     createElement(
       "p",
       "about-description",
-      "We are building an online store for a study assignment. The catalog shows products from the DummyJSON API. You will be able to add them to the cart and see the total price.",
+      "A small online store built as a team study project. The catalog shows products from the DummyJSON API. Add them to the cart and see the total price.",
     ),
     catalogLink,
   );
