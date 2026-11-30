@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Product } from "../types/product";
-import { loadCart, saveCart } from "./cartStorage.ts";
+import { CART_KEY, loadCart, saveCart } from "./cartStorage.ts";
 
 const product: Product = {
   id: 1,
@@ -43,14 +43,14 @@ describe("cartStorage", () => {
   });
 
   it("returns an empty cart for broken JSON", () => {
-    localStorage.setItem("team-store:cart", "{ooops");
-    expect(loadCart()).toEqual([item]);
+    localStorage.setItem(CART_KEY, "{ooops");
+    expect(loadCart()).toEqual([]);
   });
 
   it("skips invalid items", () => {
     localStorage.setItem(
-      "team-store:cart",
-      JSON.stringify([item, null, { ...item, quanity: 0 }]),
+      CART_KEY,
+      JSON.stringify([item, null, { ...item, quantity: 0 }]),
     );
 
     expect(loadCart()).toEqual([item]);
