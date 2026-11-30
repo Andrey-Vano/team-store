@@ -3,9 +3,9 @@ import type { CartItem } from "../types/cart.types.ts";
 import { calculateCartTotal, removeFromCart } from "../utils/cart.ts";
 import { createElement } from "../utils/createElement.ts";
 
-export const formatPrice = (price: number): string => `$${price.toFixed(2)}`;
+const formatPrice = (price: number): string => `$${price.toFixed(2)}`;
 
-export const createCartLine = (
+const createCartLine = (
   item: CartItem,
   onRemove: () => void,
 ): HTMLLIElement => {
