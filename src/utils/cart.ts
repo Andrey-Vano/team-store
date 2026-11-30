@@ -21,12 +21,15 @@ export const removeFromCart = (
   productId: number,
 ): CartItem[] => cart.filter((item) => item.product.id !== productId);
 
-export const calculateCartTotal = (cart: CartItem[]): number =>
-  cart.reduce((total, { product, quantity }) => {
+export const calculateCartTotal = (cart: CartItem[]): number => {
+  const total = cart.reduce((sum, { product, quantity }) => {
     const price = getDiscountedPrice(product.price, product.discountPercentage);
 
-    return total + price * quantity;
+    return sum + price * quantity;
   }, 0);
+
+  return Math.round(total * 100) / 100;
+};
 
 export const getCartCount = (cart: CartItem[]): number =>
   cart.reduce((total, item) => total + item.quantity, 0);
