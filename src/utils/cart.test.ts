@@ -116,6 +116,21 @@ describe("calculateCartTotal", () => {
 
     expect(calculateCartTotal(cart)).toBe(18);
   });
+
+  it('rounds the total to cents', () => {
+    const cart = [
+      { product: { ...productOne, price: 0.1 }, quantity: 1 },
+      { product: { ...productTwo, price: 0.2 }, quantity: 1 },
+    ]
+    expect(calculateCartTotal(cart)).toBe(0.3)
+  })
+
+  it('applies the discount', () => {
+    const cart = [
+      { product: { ...productOne, price: 19.99, discountPercentage: 10 }, quantity: 1 },
+    ]
+    expect(calculateCartTotal(cart)).toBe(17.99)
+  })
 });
 
 describe("getCartCount", () => {
